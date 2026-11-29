@@ -19,11 +19,11 @@
           [
             host-common
             default-settings
+            desktop-shell
             labnix-filesystem
             msiwiec
           ]
           ++ [
-            (inputs.self.factory.desktopShell "noctalia")
             (inputs.self.factory.llamaCpp "rocm")
           ];
         networking.hostName = "labnix";

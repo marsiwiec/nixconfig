@@ -14,15 +14,19 @@
       {
         home-manager.sharedModules = [
           inputs.self.modules.homeManager.niri-outputs-nixgroot
+          inputs.self.modules.homeManager.umbriel-outputs-nixgroot
           inputs.self.modules.homeManager.nixgroot-protonvpn-settings
+          inputs.self.modules.homeManager.umbriel-keybinds
         ];
         imports =
           with inputs.self.modules.nixos;
           [
             host-common
             default-settings
+            desktop-shell
             gaming
             msiwiec
+            umbriel
             nixgroot-filesystem
             nixgroot-cooling
             nvidia
@@ -31,7 +35,6 @@
             # protonvpn-tailscale
           ]
           ++ [
-            (inputs.self.factory.desktopShell "noctalia")
             (inputs.self.factory.llamaCpp "cuda")
           ];
 

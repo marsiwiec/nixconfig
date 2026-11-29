@@ -15,18 +15,21 @@
           inputs.self.modules.homeManager.niri-outputs-nixpad
           inputs.self.modules.homeManager.nixpad-audio
         ];
-        imports = with inputs.self.modules.nixos; [
-          host-common
-          default-settings
-          gaming
-          msiwiec
-          nixpad-filesystem
-          nixpad-laptop
-          nixpad-secureboot
-        ] ++ [
-          (inputs.self.factory.desktopShell "noctalia")
-          (inputs.self.factory.llamaCpp "cpu")
-        ];
+        imports =
+          with inputs.self.modules.nixos;
+          [
+            host-common
+            default-settings
+            desktop-shell
+            gaming
+            msiwiec
+            nixpad-filesystem
+            nixpad-laptop
+            nixpad-secureboot
+          ]
+          ++ [
+            (inputs.self.factory.llamaCpp "cpu")
+          ];
 
         networking.hostName = "nixpad";
         stylix = {

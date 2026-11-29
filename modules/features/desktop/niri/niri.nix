@@ -69,7 +69,7 @@
         ...
       }:
       {
-        # NOTE: keybinds come from the desktop shell factory (dms or noctalia)
+        # NOTE: keybinds come from homeManager.niri-keybinds
         imports = with inputs.self.modules.homeManager; [
           niri-window-rules
         ];
