@@ -11,5 +11,8 @@
 
   flake.modules.nixos.home-manager = {
     imports = [ inputs.home-manager.nixosModules.home-manager ];
+    home-manager.sharedModules = [
+      inputs.self.modules.homeManager.default-settings
+    ];
   };
 }
