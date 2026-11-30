@@ -12,6 +12,11 @@
           ];
       };
 
+      xdg.mimeApps.defaultApplications = {
+        "text/plain" = [ "emacsclient.desktop" ];
+        "text/markdown" = [ "emacsclient.desktop" ];
+      };
+
       home.packages = with pkgs; [
         gnumake
         coreutils
