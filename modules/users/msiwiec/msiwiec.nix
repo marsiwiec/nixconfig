@@ -13,15 +13,18 @@ in
     home-manager.users.msiwiec = {
       imports = [ inputs.self.modules.homeManager.msiwiec ];
     };
-    # NOTE: the desktop shell (noctalia) is chosen per-host
+    # Desktop stack shared by every host: the Noctalia shell plus the Umbriel
+    # compositor.
     imports = with inputs.self.modules.nixos; [
       bottles
       containers
       flatpak
       niri
+      noctalia
       R
       rclone
       thunar
+      umbriel
     ];
 
     sops.secrets.github-token-nix-config = {
@@ -31,13 +34,13 @@ in
     };
     users.users.msiwiec = {
       isNormalUser = true;
+      uid = lib.mkDefault 1000;
       description = name;
       extraGroups = [
         "wheel"
         "networkmanager"
         "kvm"
         "qemu"
-        "libvirtd"
         "i2c"
       ];
     };

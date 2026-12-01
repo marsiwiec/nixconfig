@@ -1,7 +1,4 @@
-{
-  lib,
-  ...
-}:
+{ ... }:
 let
   llamaCppOverride =
     backend:
@@ -12,7 +9,6 @@ let
     else if backend == "rocm" then
       {
         rocmSupport = true;
-        rocmPackages = null;
       }
     else
       { };

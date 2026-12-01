@@ -40,7 +40,7 @@
       '';
       virtualisation.libvirtd.qemu.verbatimConfig = ''
         namespaces = []
-        user = "+1000"
+        user = "+${toString config.users.users.${config.systemConstants.username}.uid}"
         cgroup_device_acl = [
           "/dev/kvmfr0",
           "/dev/vfio/vfio", "/dev/vfio/11", "/dev/vfio/12",

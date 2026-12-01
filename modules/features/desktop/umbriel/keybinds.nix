@@ -1,84 +1,25 @@
 {
+  inputs,
   lib,
   ...
 }:
 let
-  # Noctalia panel parameters. `prefix` is prepended to every panel IPC call,
-  # so a bind's argv is stored without its shell-specific prefix.
-  prefix = [
-    "noctalia"
-    "msg"
-  ];
-  color = [
-    "hyprpicker"
-    "-a"
-  ];
-  lock = [
-    "session"
-    "lock"
-  ];
-  wallpaper = [
-    "panel-toggle"
-    "wallpaper"
-  ];
-  toggles = {
+  panel = inputs.self.lib.noctaliaPanel;
+  inherit (panel)
+    prefix
+    color
+    lock
+    wallpaper
+    toggles
+    screenshots
+    hardware
+    ;
+  # Bare Super is Umbriel-specific; Niri exposes it as Mod+Space only.
+  umbrielToggles = toggles // {
     "Mod" = [
       "panel-toggle"
       "launcher"
     ];
-    "Mod+Space" = [
-      "panel-toggle"
-      "launcher"
-    ];
-    "Mod+V" = [
-      "panel-toggle"
-      "clipboard"
-    ];
-    "Mod+N" = [
-      "panel-toggle"
-      "control-center"
-    ];
-    "Mod+P" = [
-      "panel-toggle"
-      "noctalia/notes:panel"
-    ];
-    "Mod+X" = [
-      "panel-toggle"
-      "session"
-    ];
-    "Mod+Comma" = [ "settings-toggle" ];
-    "Ctrl+Alt+Delete" = [
-      "panel-toggle"
-      "control-center"
-    ];
-  };
-  screenshots = {
-    "Print" = [ "screenshot-fullscreen" ];
-    "Mod+Print" = [ "screenshot-region" ];
-  };
-  hardware = {
-    "XF86AudioRaiseVolume" = [ "volume-up" ];
-    "XF86AudioLowerVolume" = [ "volume-down" ];
-    "XF86AudioMute" = [ "volume-mute" ];
-    "XF86AudioMicMute" = [ "mic-mute" ];
-    "XF86AudioNext" = [
-      "media"
-      "next"
-    ];
-    "XF86AudioPause" = [
-      "media"
-      "toggle"
-    ];
-    "XF86AudioPlay" = [
-      "media"
-      "toggle"
-    ];
-    "XF86AudioPrev" = [
-      "media"
-      "previous"
-    ];
-    "XF86MonBrightnessUp" = [ "brightness-up" ];
-    "XF86MonBrightnessDown" = [ "brightness-down" ];
   };
   # Toggle-style keys must not repeat while held.
   hardwareNoRepeat = [
@@ -180,7 +121,7 @@ in
       };
 
       panelBinds =
-        (lib.mapAttrs (_: argv: panelSpawn argv) toggles)
+        (lib.mapAttrs (_: argv: panelSpawn argv) umbrielToggles)
         // (lib.mapAttrs (_: argv: panelSpawn argv) screenshots)
         // {
           "Mod+Y" = panelSpawn wallpaper;

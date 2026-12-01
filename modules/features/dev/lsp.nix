@@ -10,7 +10,6 @@
 
         #markdown
         marksman
-        markdown-oxide
         harper
         mpls
 
@@ -28,7 +27,6 @@
 
         #r
         air-formatter
-        jarl
       ];
     };
 }

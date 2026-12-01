@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.nixos.sops =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       imports = [
         inputs.sops-nix.nixosModules.sops
@@ -19,7 +19,7 @@
         # were only created on nixos-rebuild switch but not on boot.
         useSystemdActivation = true;
         age = {
-          keyFile = "/home/msiwiec/.config/sops/age/keys.txt";
+          keyFile = "${config.users.users.${config.systemConstants.username}.home}/.config/sops/age/keys.txt";
         };
       };
     };

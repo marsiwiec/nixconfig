@@ -48,8 +48,8 @@
         # sensitivity = 128; # 0-255, driver-level, works on Wayland
         # speed = 97;        # 0-255, driver-level, works on Wayland
         # NOTE: emulateWheel is X11-only (inputClassSections) and ignored by
-        # niri — middle-button scrolling is configured in niri's trackpoint
-        # block via scroll-method = "on-button-down" instead.
+        # niri — middle-button scrolling is configured in the nixpad
+        # niri-trackpoint home module via scroll-method = "on-button-down".
       };
 
       # Fingerprint reader (present on most T14 Gen3 SKUs; harmless if absent)

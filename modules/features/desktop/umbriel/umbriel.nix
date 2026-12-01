@@ -26,6 +26,7 @@
       {
         imports = [
           inputs.umbriel.homeModules.default
+          inputs.self.modules.homeManager.umbriel-keybinds
           inputs.self.modules.homeManager.umbriel-stylix
           inputs.self.modules.homeManager.umbriel-window-rules
         ];
@@ -43,7 +44,6 @@
 
             general = {
               mod_key = "Super";
-              # Equivalent of niri's hotkey-overlay.skip-at-startup.
               show_cheatsheet = false;
             };
 
@@ -85,10 +85,15 @@
                 options = "caps:escape";
                 numlock_toggle = true;
               };
-              # Matches niri's focus-follows-mouse without warping/raising.
               focus = {
                 follows_mouse = "sloppy";
                 hover_raises = false;
+              };
+              cursor = {
+                hide_when_typing = true;
+              };
+              touchpad = {
+                natural_scroll = true;
               };
             };
 
@@ -104,22 +109,6 @@
                 right = 3;
               };
             };
-
-            # Blur Noctalia's layer-shell surfaces. The bar and desktop widgets
-            # sit on the wallpaper and keep the optimized (cached) path, while
-            # panels/dock/notifications/OSD blur the live content behind them.
-            # layer_rule = [
-            #   {
-            #     match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
-            #     blur = true;
-            #     blur_ignore_alpha = 0.5;
-            #     blur_popups = true;
-            #   }
-            #   {
-            #     match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
-            #     blur_optimized = false;
-            #   }
-            # ];
           };
         };
       };

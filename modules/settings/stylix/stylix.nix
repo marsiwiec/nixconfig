@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   flake.modules = {
     nixos.stylix =
@@ -43,22 +43,9 @@
         };
       };
     homeManager.stylix =
+      { osConfig, ... }:
       {
-        osConfig,
-        config,
-        lib,
-        ...
-      }:
-      {
-        stylix = {
-          icons = osConfig.stylix.icons;
-          targets = {
-            waybar = {
-              font = "sansSerif";
-            };
-            # gtk.flatpakSupport.enable = false; # flatpak fix
-          };
-        };
+        stylix.icons = osConfig.stylix.icons;
 
         # Workaround for home-manager removing legacy auto-enable of pointerCursor.
         # Stylix sets home.pointerCursor fields but not enable = true, so the

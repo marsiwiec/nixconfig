@@ -1,18 +1,6 @@
 {
   flake.modules.homeManager.niri-window-rules =
     { osConfig, ... }:
-    let
-      terminalAppId =
-        let
-          term = osConfig.systemConstants.terminal;
-        in
-        if term == "footclient" then
-          "^(foot|footclient)$"
-        else if term == "wezterm" then
-          "^org.wezfurlong.wezterm$"
-        else
-          "^${term}$";
-    in
     {
       programs.niri = {
         settings = {
@@ -52,7 +40,7 @@
             {
               matches = [
                 {
-                  app-id = terminalAppId;
+                  app-id = osConfig.systemConstants.terminalAppId;
                 }
               ];
               default-column-width.fixed = 1200;
@@ -103,16 +91,6 @@
               ];
               # open-on-workspace = "music";
               open-maximized = true;
-            }
-          ];
-          layer-rules = [
-            {
-              matches = [
-                {
-                  namespace = "^hyprpaper$";
-                }
-              ];
-              place-within-backdrop = true;
             }
           ];
         };

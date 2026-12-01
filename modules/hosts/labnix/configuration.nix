@@ -13,13 +13,13 @@
       {
         home-manager.sharedModules = [
           inputs.self.modules.homeManager.niri-outputs-labnix
+          inputs.self.modules.homeManager.umbriel-outputs-labnix
         ];
         imports =
           with inputs.self.modules.nixos;
           [
             host-common
             default-settings
-            desktop-shell
             labnix-filesystem
             msiwiec
           ]

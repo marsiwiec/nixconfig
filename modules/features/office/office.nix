@@ -3,12 +3,7 @@
   flake.modules.homeManager.office =
     { pkgs, ... }:
     lib.mkMerge [
-      {
-        home.packages = with pkgs; [
-          # obsidian
-        ];
-      }
-      (lib.mkIf (pkgs.stdenv.hostPlatform.isLinux) {
+      (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         home.packages = with pkgs; [
           # libreoffice
           gnumeric
@@ -27,7 +22,7 @@
           };
         };
       })
-      (lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin) {
+      (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         home.packages = with pkgs; [
           libreoffice-bin
         ];

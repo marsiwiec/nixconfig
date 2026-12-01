@@ -2,7 +2,7 @@
 { self, ... }:
 {
   flake.modules.generic.systemConstants =
-    { lib, ... }:
+    { config, lib, ... }:
     {
       options.systemConstants = {
         username = lib.mkOption {
@@ -25,6 +25,19 @@
           type = lib.types.str;
           default = "footclient";
         };
+        terminalAppId = lib.mkOption {
+          type = lib.types.str;
+          default =
+            let
+              term = config.systemConstants.terminal;
+            in
+            if term == "footclient" then
+              "^(foot|footclient)$"
+            else if term == "wezterm" then
+              "^org.wezfurlong.wezterm$"
+            else
+              "^${term}$";
+        };
         browser = lib.mkOption {
           type = lib.types.str;
           default = "firefox";
@@ -32,6 +45,10 @@
         filemanager = lib.mkOption {
           type = lib.types.str;
           default = "thunar";
+        };
+        nixConfigDir = lib.mkOption {
+          type = lib.types.str;
+          default = "/home/${config.systemConstants.username}/nixconfig";
         };
       };
     };

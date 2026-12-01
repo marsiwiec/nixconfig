@@ -1,18 +1,6 @@
 {
   flake.modules.homeManager.umbriel-window-rules =
     { osConfig, ... }:
-    let
-      terminalAppId =
-        let
-          term = osConfig.systemConstants.terminal;
-        in
-        if term == "footclient" then
-          "^(foot|footclient)$"
-        else if term == "wezterm" then
-          "^org.wezfurlong.wezterm$"
-        else
-          "^${term}$";
-    in
     {
       # Translated from niri/window-rules.nix. Rules combine in order, with
       # later values overriding earlier ones.
@@ -35,9 +23,9 @@
           default_floating = true;
         }
         {
-          match.app_id = terminalAppId;
-          # niri used a fixed 1200px column on a 2560px output.
-          default_scrolling_extent = 0.47;
+          match.app_id = osConfig.systemConstants.terminalAppId;
+          # Match niri's fixed 1200 px column across all outputs.
+          default_scrolling_extent_px = 1200;
         }
         {
           match.app_id = "^fiji-Main$";
@@ -45,7 +33,7 @@
         }
         {
           match.app_id = "^emacs$";
-          default_scrolling_extent = 0.47;
+          default_scrolling_extent_px = 1200;
         }
         {
           match.title = "^File Operation Progress$";

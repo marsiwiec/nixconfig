@@ -23,7 +23,7 @@
       ];
 
       services.flatpak.overrides = {
-        "sc.fiji.fiji" = {
+        ${fiji.appId} = {
           Environment = {
             _JAVA_AWT_WM_NONREPARENTING = "1"; # Fix for nonresponsive app menu
           };
@@ -36,7 +36,7 @@
           enable = true;
           defaultApplications = {
             "image/svg+xml" = [ "org.inkscape.Inkscape.desktop" ];
-            "image/gif" = [ "imv.desktop" ];
+            "image/gif" = [ "imv-dir.desktop" ];
           };
         };
       };

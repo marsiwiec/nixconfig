@@ -14,13 +14,13 @@
         home-manager.sharedModules = [
           inputs.self.modules.homeManager.niri-outputs-nixpad
           inputs.self.modules.homeManager.nixpad-audio
+          inputs.self.modules.homeManager.nixpad-niri-trackpoint
         ];
         imports =
           with inputs.self.modules.nixos;
           [
             host-common
             default-settings
-            desktop-shell
             gaming
             msiwiec
             nixpad-filesystem
