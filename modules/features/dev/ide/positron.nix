@@ -1,9 +1,5 @@
 {
-  flake.modules.homeManager.positron =
-    { pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        positron-bin
-      ];
-    };
+  flake.modules.homeManager.positron = {
+    programs.positron.enable = true;
+  };
 }
