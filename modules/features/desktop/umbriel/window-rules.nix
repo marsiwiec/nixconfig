@@ -19,6 +19,15 @@
           };
         }
         {
+          # Global-shortcut editor opened by xdg-desktop-portal-umbriel.
+          match.app_id = "^dev.noctalia.UmbrielShortcuts$";
+          default_floating = true;
+          default_floating_size_px = {
+            width = 940;
+            height = 640;
+          };
+        }
+        {
           match.title = "^Progress$";
           default_floating = true;
         }

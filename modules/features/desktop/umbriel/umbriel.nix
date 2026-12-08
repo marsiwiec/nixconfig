@@ -91,6 +91,9 @@
               };
               cursor = {
                 hide_when_typing = true;
+                # Keyboard focus moves the pointer, matching niri's
+                # warp-mouse-to-focus (and Noctalia's window switcher).
+                follows_focus = true;
               };
               touchpad = {
                 natural_scroll = true;

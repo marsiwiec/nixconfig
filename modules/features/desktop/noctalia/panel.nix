@@ -6,10 +6,9 @@
       "noctalia"
       "msg"
     ];
-    color = [
-      "hyprpicker"
-      "-a"
-    ];
+    # Noctalia's built-in loupe picker (needs wlr-screencopy, which both
+    # compositors provide).
+    color = [ "color-pick" ];
     lock = [
       "session"
       "lock"

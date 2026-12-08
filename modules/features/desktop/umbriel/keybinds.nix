@@ -67,6 +67,7 @@ in
         "Mod+F" = noRepeat "window-toggle-fullscreen";
         "Mod+Shift+F" = noRepeat "window-toggle-maximize-to-edges";
         "Mod+Shift+V" = noRepeat "window-toggle-floating";
+        "Mod+Alt+F" = noRepeat "window-toggle-windowed-fullscreen";
         "Mod+Shift+Print" = noRepeat "window-toggle-maximize";
         "Mod+Period" = "window-cycle-primary-extent";
         "Mod+Shift+E" = "session-quit";
@@ -82,19 +83,21 @@ in
         # Layout mode (scrolling <-> dwindle).
         "Mod+Alt+T" = "workspace-set-layout toggle scrolling dwindle";
 
-        "Mod+1" = "workspace-switch 1";
-        "Mod+2" = "workspace-switch 2";
-        "Mod+3" = "workspace-switch 3";
-        "Mod+4" = "workspace-switch 4";
-        "Mod+5" = "workspace-switch 5";
-        "Mod+6" = "workspace-switch 6";
+        # Workspace selectors: a bare number is a workspace *name*, so dynamic
+        # (positional) workspaces must be addressed with --index.
+        "Mod+1" = "workspace-switch --index 1";
+        "Mod+2" = "workspace-switch --index 2";
+        "Mod+3" = "workspace-switch --index 3";
+        "Mod+4" = "workspace-switch --index 4";
+        "Mod+5" = "workspace-switch --index 5";
+        "Mod+6" = "workspace-switch --index 6";
 
-        "Mod+Shift+1" = "column-move-to-workspace 1";
-        "Mod+Shift+2" = "column-move-to-workspace 2";
-        "Mod+Shift+3" = "column-move-to-workspace 3";
-        "Mod+Shift+4" = "column-move-to-workspace 4";
-        "Mod+Shift+5" = "column-move-to-workspace 5";
-        "Mod+Shift+6" = "column-move-to-workspace 6";
+        "Mod+Shift+1" = "column-move-to-workspace --index 1";
+        "Mod+Shift+2" = "column-move-to-workspace --index 2";
+        "Mod+Shift+3" = "column-move-to-workspace --index 3";
+        "Mod+Shift+4" = "column-move-to-workspace --index 4";
+        "Mod+Shift+5" = "column-move-to-workspace --index 5";
+        "Mod+Shift+6" = "column-move-to-workspace --index 6";
 
         "Mod+MouseMiddle" = noRepeat "window-toggle-maximize";
         "Mod+Shift+C" = "column-center";
@@ -114,6 +117,9 @@ in
         "Mod+WheelRight" = "workspace-next";
         "Mod+WheelDown" = "window-focus-right";
         "Mod+WheelUp" = "window-focus-left";
+        "Mod+Ctrl+WheelUp" = "zoom-in";
+        "Mod+Ctrl+WheelDown" = "zoom-out";
+        "Mod+Ctrl+0" = "zoom-reset";
         "Mod+Shift+WheelDown" = "window-swap-right";
         "Mod+Shift+WheelUp" = "window-swap-left";
         "Mod+Ctrl+F" = "column-move-to-first";
@@ -125,7 +131,7 @@ in
         // (lib.mapAttrs (_: argv: panelSpawn argv) screenshots)
         // {
           "Mod+Y" = panelSpawn wallpaper;
-          "Mod+C" = spawn color;
+          "Mod+C" = panelSpawn color;
           "Mod+Alt+L" = locked (panelSpawn lock);
         }
         // (lib.mapAttrs (_: argv: locked (panelSpawn argv)) hardware)

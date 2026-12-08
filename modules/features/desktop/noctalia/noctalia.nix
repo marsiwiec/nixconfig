@@ -23,10 +23,6 @@
         inputs.noctalia-greeter.nixosModules.default
       ];
 
-      environment.systemPackages = with pkgs; [
-        hyprpicker
-      ];
-
       programs.noctalia = {
         enable = true;
         systemd.enable = true;

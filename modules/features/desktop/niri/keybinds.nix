@@ -87,7 +87,7 @@ in
         // (lib.mapAttrs (_: argv: panelSpawn argv) screenshots)
         // {
           "Mod+Y" = panelSpawn wallpaper;
-          "Mod+C".action.spawn = color;
+          "Mod+C" = panelSpawn color;
           "Mod+Alt+L" = panelSpawnLocked lock;
         }
         // (lib.mapAttrs (_: argv: panelSpawnLocked argv) hardware);
