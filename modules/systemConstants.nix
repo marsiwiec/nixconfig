@@ -44,7 +44,7 @@
         };
         filemanager = lib.mkOption {
           type = lib.types.str;
-          default = "thunar";
+          default = "luciole";
         };
         nixConfigDir = lib.mkOption {
           type = lib.types.str;

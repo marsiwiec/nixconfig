@@ -19,6 +19,7 @@
         # wires xdg-desktop-portal-umbriel. The noctalia.cachix.org substituter
         # is already declared in noctalia.nix and hosts Umbriel's binaries too.
         programs.umbriel.enable = true;
+        services.gvfs.enable = true;
       };
 
     homeManager.umbriel =
@@ -26,11 +27,13 @@
       {
         imports = [
           inputs.umbriel.homeModules.default
+          inputs.luciole.homeModules.default
           inputs.self.modules.homeManager.umbriel-keybinds
           inputs.self.modules.homeManager.umbriel-stylix
           inputs.self.modules.homeManager.umbriel-window-rules
         ];
 
+        programs.luciole.enable = true;
         programs.umbriel = {
           enable = true;
 

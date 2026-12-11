@@ -23,7 +23,6 @@ in
       noctalia
       R
       rclone
-      thunar
       umbriel
     ];
 
