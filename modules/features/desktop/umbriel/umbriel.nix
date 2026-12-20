@@ -1,11 +1,12 @@
 {
   inputs,
+  lib,
   ...
 }:
 {
   flake.modules = {
     nixos.umbriel =
-      { ... }:
+      { pkgs, ... }:
       {
         home-manager.sharedModules = [
           inputs.self.modules.homeManager.umbriel
@@ -20,6 +21,21 @@
         # is already declared in noctalia.nix and hosts Umbriel's binaries too.
         programs.umbriel.enable = true;
         services.gvfs.enable = true;
+
+        xdg.portal = {
+          enable = true;
+          extraPortals = lib.mkForce [
+            inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+            pkgs.xdg-desktop-portal-gtk
+          ];
+          config.common = {
+            default = lib.mkForce [ "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = [
+              "luciole"
+              "gtk"
+            ];
+          };
+        };
       };
 
     homeManager.umbriel =
